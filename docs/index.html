@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PixelGrid — восстановление пиксельной сетки</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M0 0H9V9H0ZM0 12H9V21H0ZM0 24H9V32H0ZM12 0H21V9H12ZM12 12H21V21H12Z"
+            />
+            <path fill="#00937c" d="M23 4H32V13H23ZM17 22H26V31H17Z" /></svg
+          >PixelGrid
+        </div>
+        <a
+          href="https://github.com/SoundBlaster/PixelGrid"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>Восстановление сетки</h1>
+          <p>
+            Откройте спрайт или измените искажение на примере. Обработка идёт в
+            браузере.
+          </p>
+        </div>
+        <button class="upload" id="open">↑　Открыть файл</button
+        ><input
+          id="file"
+          hidden
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+        />
+      </div>
+      <div class="layout">
+        <div class="workspace">
+          <div class="tools">
+            <div class="tabs" aria-label="Пример">
+              <button id="portrait" aria-pressed="true">Портрет</button
+              ><button id="mosaic" aria-pressed="false">Мозаика</button>
+            </div>
+            <label class="check"
+              ><input type="checkbox" id="zoom" />Увеличить центр</label
+            >
+          </div>
+          <div class="pair">
+            <section>
+              <div class="cap">
+                <b id="sourceTitle">Вход</b><small id="inSize"></small>
+              </div>
+              <div class="field">
+                <canvas id="input" aria-label="Исходное изображение"></canvas>
+              </div>
+              <div class="foot" id="sourceInfo"></div>
+            </section>
+            <section>
+              <div class="cap">
+                <b id="resultTitle">Результат</b><small id="outSize"></small>
+              </div>
+              <div class="field">
+                <canvas id="output" aria-label="Результат обработки"></canvas>
+              </div>
+              <div class="foot" id="resultInfo"></div>
+            </section>
+          </div>
+          <div id="demo">
+            <label for="amp"
+              >Амплитуда искажения <output id="ampValue"></output
+            ></label>
+            <input
+              type="range"
+              min="0"
+              max="300"
+              value="80"
+              step="1"
+              id="amp"
+            />
+            <div class="ticks">
+              <span>0</span><span>1</span><span>2</span><span>3</span>
+            </div>
+          </div>
+          <div id="uploadInfo" hidden></div>
+          <div class="status">
+            <span id="status" role="status"></span
+            ><button class="text" id="reset">Сбросить</button>
+          </div>
+        </div>
+        <aside>
+          <h2>Параметры</h2>
+          <div class="row">
+            <b>Размер сетки</b
+            ><button class="text" id="detect">Определить</button>
+          </div>
+          <div class="dims">
+            <input
+              type="number"
+              id="cols"
+              min="2"
+              max="256"
+              value="80"
+              aria-label="Столбцы"
+            /><span>×</span
+            ><input
+              id="rows"
+              type="number"
+              min="2"
+              max="256"
+              value="80"
+              aria-label="Строки"
+            />
+          </div>
+          <label
+            >Метод<select id="method">
+              <option value="adaptive">Адаптивная сетка</option>
+              <option value="uniform">Равномерная сетка</option>
+            </select></label
+          >
+          <fieldset id="experiments">
+            <legend>Эксперименты</legend>
+            <label><input type="checkbox" id="mesh" />Сетка 2D</label>
+            <label
+              ><input type="checkbox" id="pyramid" />Пирамида масштабов</label
+            >
+            <label
+              ><input type="checkbox" id="confidence" />Коррекция по
+              риску</label
+            >
+          </fieldset>
+          <label
+            >Просмотр<select id="view">
+              <option value="normal">Результат</option>
+              <option value="risk">Карта риска</option>
+              <option value="errors" id="errorOption">Ошибки RGB</option>
+              <option value="truth" id="truthOption">Эталон</option>
+            </select></label
+          >
+          <p id="hint">Сохраняется спрайт в размере сетки.</p>
+          <button class="save" id="save" disabled>↓　Сохранить PNG</button>
+        </aside>
+      </div>
+      <footer>
+        <a
+          href="https://github.com/SoundBlaster/PixelGrid#устойчивость-к-деформациям"
+          >Методика и графики ↗</a
+        ><span>PNG · JPEG · WebP</span>
+      </footer>
+    </main>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

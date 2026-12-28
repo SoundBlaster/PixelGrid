@@ -1,0 +1,10 @@
+{
+  "name": "pixelgrid-pages",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p web",
+    "test": "npm run build && node --test web/*.test.mjs"
+  },
+  "devDependencies": {"typescript": "5.9.3"}
+}
