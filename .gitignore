@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .venv/
 .DS_Store
+benchmarks/frames/
+benchmarks/PixelGrid-Explorer.html
+node_modules/

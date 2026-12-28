@@ -1,0 +1,28 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelGrid · Тест искажений</title><style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1240px;padding:clamp(10px,3vw,40px);background:#f7f5ef;color:#202c33;font:16px/1.4 system-ui}h1{font-size:clamp(23px,4vw,38px);margin:0}small{font-size:14px;color:#495d61}section{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw;margin:20px 0}article{min-width:0;font-size:clamp(12px,2vw,20px);font-weight:650}article:nth-child(2){color:#aa4619}article:last-child{color:#006861}img{display:block;width:100%;image-rendering:pixelated;margin:8px 0}span{font-size:.85em;font-weight:500;display:block}input[type=range]{width:100%;margin:14px 0;accent-color:#087a71}button,label{font:inherit;cursor:pointer}button{border-radius:8px;border:1px solid #bcc9c4;background:white;padding:6px 10px}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}input{accent-color:#087a71}nav label{white-space:nowrap}strong{float:right}p{margin:16px 0 0}output{color:#006861}
+</style><h1>Как меняется сетка</h1><small>PixelGrid · Портрет 80 × 80 · Цвет каждой ячейки сравнивается с эталоном до сокращения палитры.</small>
+<p><strong id="amp"></strong>Амплитуда в ячейках</p><input aria-label="Амплитуда" type="range" id="slider" min="0">
+<nav id="controls"><label><input type="checkbox" id="zoom"> Лицо</label><label><input type="checkbox" id="errors"> Ошибки красным</label><label><input type="checkbox" id="original"> Эталон слева</label></nav>
+<section><article><b id="first"></b><img alt="Вход"><span id="guess"></span></article><article>Равномерная<img alt="Равномерная сетка"><span></span></article><article>Адаптивная<img alt="Адаптивная сетка"><span></span></article></section>
+<nav id="jumps">Перейти к</nav>
+<p><small>Для обоих методов заданы 80 столбцов и 80 строк. Оценка автоопределения показана отдельно. Верхняя граница смещения по каждой оси равна выбранной амплитуде. Один шаг сетки равен 12 пикселям входа. Шаг ползунка от 0,01 до 0,05 ячейки.</small></p>
+<script>
+const rows=DATAHERE, el=id=>document.getElementById(id),s=el('slider'),imgs=document.querySelectorAll('img'),stats=document.querySelectorAll('article span');
+s.max=rows.length-1;
+const fmt=n=>Number(n).toFixed(2).replace('.',',');
+let version=0;function show(){const tick=++version;
+ const r=rows[s.value],ref=el('original').checked,z=el('zoom').checked;
+ el('amp').textContent=fmt(r.amplitude);
+ el('first').textContent=ref?'Эталон':'Искажение';
+ el('guess').textContent='Автооценка входа '+r.auto_grid.replace('x','×');
+ imgs.forEach((im,i)=>{
+ const img=new Image();const step=i?1:12;
+ img.onload=()=>{if(tick!==version)return;if(z){const c=document.createElement('canvas');c.width=c.height=20*step;c.getContext('2d').drawImage(img,-27*step,-11*step);im.src=c.toDataURL()}else im.src=img.src};
+ img.src=i===0&&ref?rows[0].images[0]:i&&el('errors').checked?r.masks[i-1]:r.images[i];
+ if(i){const k=i===1?'uniform':'adaptive';stats[i].textContent=fmt(r[k+'_pct'])+' % · '+r[k+'_errors']+' / 6400 ошибок'}
+ })
+}
+function go(a){s.value=rows.findIndex(r=>+r.amplitude===a);show()}
+for(const n of [0,.46,.6,.69,1,1.23,1.5,2,3]){let b=document.createElement('button');b.textContent=fmt(n);b.onclick=()=>go(n);el('jumps').appendChild(b)}
+document.oninput=show;go(.69)
+</script></html>
